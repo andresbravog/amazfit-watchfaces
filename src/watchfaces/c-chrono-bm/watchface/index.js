@@ -1,0 +1,153 @@
+import { getScene, SCENE_WATCHFACE } from '@zos/app';
+import { Step, Time, Weather } from '@zos/sensor';
+import { getLanguage, getTimeFormat, TIME_FORMAT_12 } from '@zos/settings';
+import { createWidget, prop, show_level, widget } from '@zos/ui';
+import { CENTER, createHand, createTimeHand, SCREEN } from '../utils/createHands';
+import { createImageText } from '../utils/createImageText';
+import { getCityName, getForecast, getPort } from '../utils/getPort';
+import { getTideAngle, getTidesAround } from '../utils/getTideProgress';
+import { HAND_AXES } from '../utils/glyphs';
+import { normalizePlace } from '../utils/normalizePlace';
+import { shortenName } from '../utils/shortenName';
+
+const LANGUAGE_SPANISH = 3;
+// Centres of the small dials, see design/draw.py
+const toScreen = (value) => Math.round((value * SCREEN) / 480);
+const TIDE = [toScreen(131), toScreen(242)];
+const SUN = [toScreen(349), toScreen(242)];
+const MAX_PORT_LENGTH = 18;
+const MINUTE = 60000;
+
+const NORMAL = show_level.ONLY_NORMAL;
+const AOD = show_level.ONAL_AOD;
+
+const getSuffix = () => (getLanguage() === LANGUAGE_SPANISH ? 'es' : 'en');
+
+/** An image that stays still, placed by its axis like the hands */
+function createPart(name, [x, y]) {
+  const [axisX, axisY] = HAND_AXES[SCREEN][name];
+  return createWidget(widget.IMG, {
+    x: x - axisX,
+    y: y - axisY,
+    src: `${name}.png`,
+    show_level: NORMAL,
+  });
+}
+
+WatchFace({
+  build() {
+    // From back to front
+    this.buildDial();
+    this.buildSun();
+    this.buildTide();
+    this.buildSteps();
+    this.buildTime();
+  },
+
+  buildDial() {
+    const props = { x: 0, y: 0, src: `dial-${getSuffix()}.png`, show_level: NORMAL };
+    const dial = createWidget(widget.IMG, props);
+    createWidget(widget.IMG, { x: 0, y: 0, src: 'aod.png', show_level: AOD });
+
+    createWidget(widget.WIDGET_DELEGATE, {
+      resume_call: () => {
+        dial.setProperty(prop.MORE, { ...props, src: `dial-${getSuffix()}.png` });
+      },
+    });
+  },
+
+  /** Turns once a day, with midnight at the top */
+  buildSun() {
+    const turnHand = createHand('sun', ...SUN);
+    const timeSensor = new Time();
+
+    const update = () => {
+      if (getScene() !== SCENE_WATCHFACE) return;
+      turnHand((timeSensor.getHours() * 60 + timeSensor.getMinutes()) / 4);
+    };
+
+    timeSensor.onPerMinute(update);
+    createWidget(widget.WIDGET_DELEGATE, { resume_call: update });
+  },
+
+  buildTide() {
+    const showPort = createImageText({ glyphs: 'port', x: 240, centerY: 137, align: 'center', length: MAX_PORT_LENGTH });
+    const showTide = createImageText({ glyphs: 'tide', x: 240, centerY: 160, align: 'center', length: 9 });
+    const showDate = createImageText({ glyphs: 'date', x: 240, centerY: 405, align: 'center', length: 2 });
+    const turnHand = createHand('tide', ...TIDE);
+
+    const timeSensor = new Time();
+    const weatherSensor = new Weather();
+    let tides = undefined;
+    let tidesPort = undefined;
+
+    const update = () => {
+      if (getScene() !== SCENE_WATCHFACE) return;
+      const now = {
+        utc: timeSensor.getTime(),
+        hour: timeSensor.getHours(),
+        minute: timeSensor.getMinutes(),
+      };
+      const port = getPort(getCityName(weatherSensor), now);
+
+      // Looking for the tides takes a while: only after each one of them
+      if (!tides || port !== tidesPort || now.utc >= tides.next || now.utc < tides.previous) {
+        tides = getTidesAround(port, now.utc);
+        tidesPort = port;
+      }
+      turnHand(getTideAngle(tides, now.utc));
+
+      const minuteStart = now.utc - (now.utc % MINUTE);
+      const minutesLeft = Math.round((tides.next - minuteStart) / MINUTE);
+      const minutes = (now.hour * 60 + now.minute + minutesLeft) % 1440;
+      const hour = Math.floor(minutes / 60);
+      const is12Hour = getTimeFormat() === TIME_FORMAT_12;
+      const hourText = is12Hour ? String(hour % 12 || 12) : String(hour).padStart(2, '0');
+      const minuteText = String(minutes % 60).padStart(2, '0');
+      const [high, low] = getSuffix() === 'es' ? ['PLEAMAR', 'BAJAMAR'] : ['HIGH TIDE', 'LOW TIDE'];
+
+      showTide([
+        tides.isNextHigh ? high : low,
+        ' ',
+        ...`${hourText}:${minuteText}`,
+        ...(is12Hour ? [' ', hour < 12 ? 'AM' : 'PM'] : []),
+      ]);
+      showPort([...shortenName(normalizePlace(port.name).toUpperCase(), MAX_PORT_LENGTH)]);
+      showDate([...String(timeSensor.getDate())]);
+    };
+
+    // There is no way to unsubscribe, so it is registered only once
+    timeSensor.onPerMinute(update);
+    createWidget(widget.WIDGET_DELEGATE, { resume_call: update });
+  },
+
+  buildSteps() {
+    const showSteps = createImageText({ glyphs: 'steps', x: 240, centerY: 322, align: 'center', length: 7 });
+    const stepSensor = new Step();
+
+    const update = () => {
+      const steps = stepSensor.getCurrent() || 0;
+      showSteps([...String(steps), ' ', getSuffix() === 'es' ? 'PASOS' : 'STEPS']);
+    };
+
+    createWidget(widget.WIDGET_DELEGATE, {
+      resume_call: () => {
+        stepSensor.offChange(update);
+        stepSensor.onChange(update);
+        update();
+      },
+      pause_call: () => {
+        stepSensor.offChange(update);
+      },
+    });
+  },
+
+  buildTime() {
+    createTimeHand('hour', 'hour', NORMAL);
+    createTimeHand('minute', 'minute', NORMAL);
+    createTimeHand('second', 'second', NORMAL);
+    createPart('cap', [CENTER, CENTER]);
+    createTimeHand('hour', 'aod-hour', AOD);
+    createTimeHand('minute', 'aod-minute', AOD);
+  },
+});
