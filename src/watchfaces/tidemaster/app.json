@@ -5,8 +5,8 @@
     "appName": "TideMaster Compass",
     "appType": "watchface",
     "version": {
-      "code": 2,
-      "name": "0.1.1"
+      "code": 3,
+      "name": "0.1.2"
     },
     "icon": "icon.png",
     "vender": "Custom",

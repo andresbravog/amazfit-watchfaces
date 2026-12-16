@@ -1,117 +1,26 @@
 import { getScene, SCENE_WATCHFACE } from '@zos/app';
 import { Compass, Step, Time, Weather } from '@zos/sensor';
 import { getLanguage, getTimeFormat, TIME_FORMAT_12 } from '@zos/settings';
-import { localStorage } from '@zos/storage';
 import { createWidget, prop, show_level, widget } from '@zos/ui';
-import { px } from '@zos/utils';
 import { createCompassFilter } from '../utils/compassFilter';
 import { LAYOUT } from '../utils/config';
+import { CENTER, createHand, createTimeHand, SCREEN } from '../utils/createHands';
 import { createImageText } from '../utils/createImageText';
-import { DEFAULT_PORT, findPort, getUtcOffset } from '../utils/findPort';
+import { getCityName, getPort } from '../utils/getPort';
 import { getTideAngle, getTidesAround } from '../utils/getTideProgress';
-import { HAND_AXES } from '../utils/glyphs';
 import { transliterateToLatin } from '../utils/transliterateToLatin';
 
 const LANGUAGE_SPANISH = 3;
-// The closest of the sizes with images, because px() may round up by one pixel
-const SCREEN = Object.keys(HAND_AXES)
-  .map(Number)
-  .reduce((best, width) =>
-    Math.abs(width - px(480)) < Math.abs(best - px(480)) ? width : best,
-  );
-const CENTER = Math.round(SCREEN / 2);
 const SUBDIAL_Y = CENTER;
 const TIDE_X = Math.round((LAYOUT.tideX * SCREEN) / 480);
 const STEPS_X = Math.round((LAYOUT.stepsX * SCREEN) / 480);
 const MAX_PORT_LENGTH = 20;
 const MINUTE = 60000;
-const CITY_STORAGE_KEY = 'tide-city';
 
 const NORMAL = show_level.ONLY_NORMAL;
 const AOD = show_level.ONAL_AOD;
 
 const getSuffix = () => (getLanguage() === LANGUAGE_SPANISH ? 'es' : 'en');
-
-/** A small hand: an image that turns around a point of the screen */
-function createHand(name, x, y) {
-  const [axisX, axisY] = HAND_AXES[SCREEN][name];
-  const props = {
-    x: 0,
-    y: 0,
-    w: SCREEN,
-    h: SCREEN,
-    pos_x: x - axisX,
-    pos_y: y - axisY,
-    center_x: x,
-    center_y: y,
-    src: `${name}.png`,
-    angle: 0,
-    show_level: NORMAL,
-  };
-  const hand = createWidget(widget.IMG, props);
-  return (angle) => hand.setProperty(prop.MORE, { ...props, angle: Math.round(angle) % 360 });
-}
-
-/** The watch moves these by itself. `unit` is hour, minute or second */
-function createTimeHand(unit, name, level) {
-  const [axisX, axisY] = HAND_AXES[SCREEN][name];
-  createWidget(widget.TIME_POINTER, {
-    [`${unit}_centerX`]: CENTER,
-    [`${unit}_centerY`]: CENTER,
-    [`${unit}_posX`]: axisX,
-    [`${unit}_posY`]: axisY,
-    [`${unit}_path`]: `${name}.png`,
-    show_level: level,
-  });
-}
-
-function getCityName(sensor) {
-  // The method name differs between Zepp OS docs and typings
-  const forecast = sensor.getForecast
-    ? sensor.getForecast()
-    : sensor.getForecastWeather();
-  return (forecast && forecast.cityName) || '';
-}
-
-let currentPort = undefined;
-let currentPlace = undefined;
-
-/** Port of the last known city: "offset|city" */
-function getSavedPort() {
-  try {
-    const saved = localStorage.getItem(CITY_STORAGE_KEY, '');
-    const separator = saved.indexOf('|');
-    return separator > 0
-      ? findPort(saved.slice(separator + 1), Number(saved.slice(0, separator)))
-      : undefined;
-  } catch (error) {
-    console.log('cannot read the last city', error);
-    return undefined;
-  }
-}
-
-/** Nearest port to the city of the weather; keeps the last one if unknown */
-function getPort(cityName, now) {
-  currentPort = currentPort || getSavedPort() || DEFAULT_PORT;
-
-  const utcOffset = getUtcOffset(now);
-  const place = `${utcOffset}|${cityName}`;
-
-  if (cityName && place !== currentPlace) {
-    currentPlace = place;
-    const port = findPort(cityName, utcOffset);
-    if (port) {
-      currentPort = port;
-      try {
-        localStorage.setItem(CITY_STORAGE_KEY, place);
-      } catch (error) {
-        console.log('cannot save the city', error);
-      }
-    }
-  }
-
-  return currentPort;
-}
 
 WatchFace({
   build() {

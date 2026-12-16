@@ -1,3 +1,5 @@
+import { normalizePlace } from './normalizePlace';
+
 const DICT = {
   а: 'a',
   б: 'b',
@@ -35,21 +37,16 @@ const DICT = {
 };
 
 /**
- * Transliterates any text to latin characters text.
- * Will return '' if it is impossible to transliterate.
+ * Writes the name of a place with the characters that the faces have images
+ * of: "Cádiz" -> "cadiz". Will return '' if it is impossible.
  * @param {String} text
  * @returns {String}
  */
 export function transliterateToLatin(text) {
-  const transliteratedText = text
-    .toLowerCase()
+  const transliteratedText = normalizePlace(text)
     .split('')
     .map((char) => DICT[char] ?? char)
     .join('');
 
-  if (!/^[a-zA-Z\-\s]+$/.test(transliteratedText)) {
-    return '';
-  }
-
-  return transliteratedText;
+  return /^[a-z0-9 .'/-]+$/.test(transliteratedText) ? transliteratedText : '';
 }

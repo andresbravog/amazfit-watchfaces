@@ -70,10 +70,10 @@ class Export:
         place = lambda v: round((D.C + (v - D.C) * self.zoom) * self.scale)
         self.hands[name] = [place(x) - box[0], place(y) - box[1]]
 
-    def texts(self):
+    def texts(self, sets=SETS):
         glyphs = {}
         scale = self.scale * self.zoom
-        for name, (font_file, size, color, bold, spacing, texts) in SETS.items():
+        for name, (font_file, size, color, bold, spacing, texts) in sets.items():
             size *= self.zoom
             font = ImageFont.truetype(font_file, round(size * self.scale * D.S))
             cap = font.getbbox('H', anchor='ls')
@@ -105,9 +105,9 @@ class Export:
         icon.resize((240, 240), Image.LANCZOS).save(self.out / 'icon.png')
 
 
-def finish(sizes, preview):
+def finish(sizes, preview, sets=SETS):
     """Saves what the code needs to know about the images of every size"""
-    glyphs = {to.width: to.texts() for to in sizes}
+    glyphs = {to.width: to.texts(sets) for to in sizes}
     hands = {to.width: to.hands for to in sizes}
     for to in sizes:
         to.icon(preview)
@@ -161,5 +161,6 @@ def full_dial(width):
     return to
 
 
-finish([with_compass(width) for width in COMPASS_WIDTHS], 'design/preview.png')
-finish([full_dial(width) for width in DIAL_WIDTHS], 'design/idea-b-full.png')
+if __name__ == '__main__':
+    finish([with_compass(width) for width in COMPASS_WIDTHS], 'design/preview.png')
+    finish([full_dial(width) for width in DIAL_WIDTHS], 'design/idea-b-full.png')
