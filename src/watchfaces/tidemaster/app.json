@@ -1,0 +1,56 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1096329,
+    "appName": "Tidemaster",
+    "appType": "watchface",
+    "version": {
+      "code": 2,
+      "name": "0.1.1"
+    },
+    "icon": "icon.png",
+    "vender": "Custom",
+    "description": "Chronograph style face with tides and compass. Not for navigation."
+  },
+  "permissions": [
+    "data:user.hd.step",
+    "device:os.compass",
+    "device:os.local_storage"
+  ],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "3.0.0",
+      "target": "3.6.0",
+      "minVersion": "3.0.0"
+    }
+  },
+  "targets": {
+    "round-454": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1
+        }
+      },
+      "platforms": [
+        {
+          "name": "t-rex-ultra",
+          "deviceSource": 6553856
+        },
+        {
+          "name": "t-rex-ultra-gl",
+          "deviceSource": 6553857
+        }
+      ],
+      "designWidth": 480
+    }
+  },
+  "defaultLanguage": "en-US",
+  "i18n": {
+    "en-US": {
+      "appName": "Tidemaster"
+    }
+  }
+}
