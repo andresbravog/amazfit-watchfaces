@@ -4,6 +4,23 @@ This repository contains watchfaces I have made for round Amazfit watches. Some 
 
 Most watchfaces adapt to different round screen sizes and require Zepp OS 2 or later. Check the README inside a watchface folder for any model-specific details.
 
+## Tide Watchfaces
+
+This fork adds six watchfaces that show the tides, for round Amazfit watches with Zepp OS 3.0 or later. The rest of the repository is the work of [novvember](https://github.com/novvember/amazfit-watchfaces).
+
+| | | |
+|:---:|:---:|:---:|
+| <a href="./src/watchfaces/x-shock-tide/"><img src="./src/watchfaces/x-shock-tide/demo.png" width="220" alt="X-Shock Tide"></a> <br> **[X-Shock Tide](./src/watchfaces/x-shock-tide/)** <br> Digital, with a 12-hour tide chart, heart rate, steps and battery | <a href="./src/watchfaces/tidemaster/"><img src="./src/watchfaces/tidemaster/variants/dial/store/preview-en.png" width="220" alt="TideMaster"></a> <br> **[TideMaster](./src/watchfaces/tidemaster/)** <br> Black chronograph with tide and steps dials | <a href="./src/watchfaces/s-chrono-black/"><img src="./src/watchfaces/s-chrono-black/store/preview-en.png" width="220" alt="S-chrono Black"></a> <br> **[S-chrono Black](./src/watchfaces/s-chrono-black/)** <br> Black chronograph with tide, daylight and steps dials |
+| <a href="./src/watchfaces/k-chrono-green/"><img src="./src/watchfaces/k-chrono-green/store/preview-en.png" width="220" alt="K-Chrono Green"></a> <br> **[K-Chrono Green](./src/watchfaces/k-chrono-green/)** <br> White ring and textured green centre, with tide and steps dials | <a href="./src/watchfaces/c-chrono-bm/"><img src="./src/watchfaces/c-chrono-bm/store/preview-en.png" width="220" alt="C-Chrono BM"></a> <br> **[C-Chrono BM](./src/watchfaces/c-chrono-bm/)** <br> Grainy green dial and colour blocks, with tides, 24-hour dial and tachymeter | <a href="./src/watchfaces/v-chrono-orange/"><img src="./src/watchfaces/v-chrono-orange/store/preview-en.png" width="220" alt="V-Chrono Orange"></a> <br> **[V-Chrono Orange](./src/watchfaces/v-chrono-orange/)** <br> Orange racing chronograph with tide, 24-hour and steps dials |
+
+- **Tides:** the next high or low tide at the port nearest to the city of the weather forecast, for places around the world. They are computed on the watch, without internet, and are approximate: do not use them for navigation.
+- **Languages:** Spanish when the watch is in Spanish, and English otherwise.
+- **Screens:** 480, 466, 454, 416 and 360 px. Tested only on a real T-Rex Ultra.
+- **Build:** go to the folder of a watchface and run `sh scripts/zeus.sh preview` to get its QR code. They share code, so keep all six folders together. For TideMaster use `VARIANT=dial sh scripts/zeus.sh preview`.
+- **Licence:** the code is GPL-3.0, but the tide data of Spain are for non-commercial use only. See the `DATA-LICENSE.md` file of each watchface and the [sources of the data](./src/watchfaces/x-shock-tide/README.md#tide-data).
+
+The looks are inspired by existing watches. These watchfaces are not affiliated with any watch brand.
+
 ## Bugs, Questions, and Feature Requests
 
 I do my best to keep the watchfaces working well, but I cannot test every watch model and Zepp OS version. If you find a bug, have a question, or want to suggest an improvement, feel free to get in touch:
