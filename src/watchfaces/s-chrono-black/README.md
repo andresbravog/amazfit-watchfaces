@@ -2,7 +2,7 @@
 
 ![S-chrono Black](./design/preview.png)
 
-Black chronograph style watch face with tides, daylight and steps, for the Amazfit T-Rex Ultra.
+Black chronograph style watch face with tides, daylight and steps, for round Amazfit watches with Zepp OS 3.0 or later. Five screen sizes; tested only on a real T-Rex Ultra.
 
 ## How to read it
 

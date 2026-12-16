@@ -18,12 +18,12 @@ S = load('s_chrono_draw', Path(__file__).resolve().parent / 'draw.py')
 X = load('tidemaster_export', S.TIDEMASTER / 'design/export.py')
 
 ROOT = S.HERE.parent
-WIDTHS = [454]  # screen widths of the targets of app.json
+WIDTHS = [480, 466, 454, 416, 360]  # screen widths of the targets of app.json
 LANGUAGES = (('es', 'ALTA', 'BAJA'), ('en', 'HIGH', 'LOW'))
 SETS = {
     'port': (S.FIRA, 19, S.WHITE, 0, 1.2, X.SETS['port'][5]),
     'tide': (S.FIRA, 18, S.SOFT, 0, 0.6, X.SETS['tide'][5]),
-    'steps': (S.FIRA, 14, S.SOFT, 0, 0, X.DIGITS),
+    'steps': (S.FIRA, 16, S.SOFT, 0, 0, X.DIGITS),
     'date': (S.FIRA, 23, S.WHITE, 0, 0, X.DIGITS),
 }
 

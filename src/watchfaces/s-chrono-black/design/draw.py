@@ -153,7 +153,7 @@ def steps_dial(steps):
         tick(d, SUB - 2.5, SUB - (11 if big else 7.5), i * 9, 2.2 if big else 1.1, WHITE, cx, cy)
     labels(im, cx, cy, ('100', '25', '50', '75'), 35, 15)
     if steps is not None:
-        text(im, str(steps), cx, cy + 18, 14, SOFT, FIRA)
+        text(im, str(steps), cx, cy + 18, 16, SOFT, FIRA)
     inner_shadow(im, SUB, cx, cy, 3, 0.75)
     return im
 
