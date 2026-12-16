@@ -1,11 +1,11 @@
-# Tidemaster
+# TideMaster
 
 ![Full dial](./design/idea-b-full.png)
 
 Chronograph style watch face with tides, for round Amazfit watches with Zepp OS 3.0 or later. There are two versions with the same code:
 
-- **Tidemaster Dial** (`variants/dial`): the dial fills the screen. Five screen sizes; tested only on a real T-Rex Ultra.
-- **Tidemaster**: smaller dial inside a compass ring, only for the T-Rex Ultra.
+- **TideMaster** (`variants/dial`): the dial fills the screen. Five screen sizes; tested only on a real T-Rex Ultra.
+- **TideMaster Compass**: smaller dial inside a compass ring, only for the T-Rex Ultra.
 
 ## How to read it
 

@@ -4,7 +4,7 @@
 
 **Name**
 
-Tidemaster Dial
+TideMaster
 
 **Description**
 
@@ -25,7 +25,7 @@ Free and open source (GPL-3.0). Tides of Spain fitted to the predictions of the 
 
 **Nombre**
 
-Tidemaster Dial
+TideMaster
 
 **Descripción**
 

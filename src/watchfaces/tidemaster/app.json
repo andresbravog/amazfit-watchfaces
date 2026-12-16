@@ -2,7 +2,7 @@
   "configVersion": "v3",
   "app": {
     "appId": 1096329,
-    "appName": "Tidemaster",
+    "appName": "TideMaster Compass",
     "appType": "watchface",
     "version": {
       "code": 2,
@@ -50,7 +50,7 @@
   "defaultLanguage": "en-US",
   "i18n": {
     "en-US": {
-      "appName": "Tidemaster"
+      "appName": "TideMaster Compass"
     }
   }
 }

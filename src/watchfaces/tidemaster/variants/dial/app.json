@@ -1,8 +1,8 @@
 {
   "configVersion": "v3",
   "app": {
-    "appId": 1096330,
-    "appName": "Tidemaster Dial",
+    "appId": 1141925,
+    "appName": "TideMaster",
     "appType": "watchface",
     "version": {
       "code": 2,
@@ -310,7 +310,7 @@
   "defaultLanguage": "en-US",
   "i18n": {
     "en-US": {
-      "appName": "Tidemaster Dial"
+      "appName": "TideMaster"
     }
   }
 }
