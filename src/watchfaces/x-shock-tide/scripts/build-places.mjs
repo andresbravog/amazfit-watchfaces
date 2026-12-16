@@ -1,0 +1,132 @@
+/**
+ * Assigns the towns around each port to their nearest one (names from Wikidata,
+ * CC0) and writes utils/ports.js, the file used by the watch.
+ *
+ *   node scripts/build-places.mjs [cacheFolder]
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { normalizePlace } from '../utils/normalizePlace.js';
+
+const MUNICIPALITY_RADIUS_KM = 45; // wide enough to leave no gaps between ports
+const SETTLEMENT_RADIUS_KM = 12;
+const MIN_SITELINKS = 4;
+// Names seen on the watch, or in common use, that Wikidata does not list
+const EXTRA = { Bilbao: ['Sopelana', 'Sopela', 'Plentzia', 'Plencia', 'Gorliz'] };
+
+// UTC offsets in winter and summer, in quarters of an hour
+function getOffsets({ name, lon }) {
+  if (name === 'Tánger') return [4, 4];
+  return name === 'Lisboa' || lon < -13 ? [0, 4] : [4, 8];
+}
+
+const cache = process.argv[2] || join(tmpdir(), 'tide-places');
+mkdirSync(cache, { recursive: true });
+
+const ports = JSON.parse(
+  readFileSync(new URL('./ports.json', import.meta.url), 'utf8'),
+);
+
+function distance(a, b) {
+  const rad = Math.PI / 180;
+  const x = (b.lon - a.lon) * rad * Math.cos(((a.lat + b.lat) / 2) * rad);
+  const y = (b.lat - a.lat) * rad;
+  return Math.hypot(x, y) * 6371;
+}
+
+// Includes regional classes such as "municipality of Cantabria".
+// Municipalities (Spain, Portugal, Morocco) are not "human settlements" there
+const MUNICIPALITIES = 'VALUES ?t { wd:Q2074737 wd:Q13217644 wd:Q17318027 wd:Q2989398 } ?i wdt:P31/wdt:P279* ?t.';
+const SETTLEMENTS = '?i wdt:P31/wdt:P279* wd:Q486972.';
+
+async function getPlaces({ id, lat, lon }, isMunicipality) {
+  const file = join(cache, `${id}-${isMunicipality ? 'municipalities' : 'settlements'}.json`);
+  if (!existsSync(file)) {
+    const query = `SELECT DISTINCT ?i ?c ?n ?links WHERE {
+      SERVICE wikibase:around { ?i wdt:P625 ?c.
+        bd:serviceParam wikibase:center "Point(${lon} ${lat})"^^geo:wktLiteral;
+        wikibase:radius "${isMunicipality ? MUNICIPALITY_RADIUS_KM : SETTLEMENT_RADIUS_KM}". }
+      ${isMunicipality ? MUNICIPALITIES : SETTLEMENTS}
+      ?i wikibase:sitelinks ?links.
+      FILTER(?links >= ${MIN_SITELINKS})
+      { ?i rdfs:label ?n } UNION { ?i skos:altLabel ?n }
+      FILTER(LANG(?n) IN ("es","eu","gl","ast","en","pt")) }`;
+    let response;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      response = await fetch(
+        `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query)}`,
+        { headers: { 'User-Agent': 'tide-port-table/1.0' } },
+      );
+      if (response.status !== 429 && response.status < 500) break;
+      // Busy server: wait for as long as it asks
+      const seconds = Number(response.headers.get('retry-after')) || 60;
+      await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+    }
+    if (!response.ok) throw new Error(`${response.status} for port ${id}`);
+    writeFileSync(file, await response.text());
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+  }
+  return JSON.parse(readFileSync(file, 'utf8')).results.bindings.map((row) => {
+    const [x, y] = row.c.value.match(/-?[\d.]+/g).map(Number);
+    return {
+      name: row.n.value,
+      lat: y,
+      lon: x,
+      links: Number(row.links.value),
+      isMunicipality,
+    };
+  });
+}
+
+// name -> the most relevant place with that name
+const places = new Map();
+for (const port of ports) {
+  for (const place of [
+    ...(await getPlaces(port, true)),
+    ...(await getPlaces(port, false)),
+  ]) {
+    let nearest = ports[0];
+    for (const p of ports) {
+      if (distance(place, p) < distance(place, nearest)) nearest = p;
+    }
+    if (!place.isMunicipality && distance(place, nearest) > SETTLEMENT_RADIUS_KM) {
+      continue;
+    }
+    const rank = place.links + (place.isMunicipality ? 1000 : 0);
+    for (const part of [place.name, ...place.name.split(/[/-]/)]) {
+      const name = normalizePlace(part);
+      if (name.length < 3 || name.length > 28 || !/^[a-z' -]+$/.test(name)) continue;
+      const known = places.get(name);
+      if (!known || rank > known.rank) places.set(name, { rank, port: nearest });
+    }
+  }
+}
+for (const port of ports) {
+  const own = port.name.replace(/\s*\(.*/, '');
+  for (const name of [own, ...(EXTRA[port.name] || [])]) {
+    places.set(normalizePlace(name), { rank: Infinity, port });
+  }
+}
+
+const rows = ports.map((port) => {
+  const names = [...places].filter(([, p]) => p.port === port).map(([n]) => n);
+  return `  {
+    name: ${JSON.stringify(port.name.replace(/\s*\(.*/, ''))},
+    offsets: ${JSON.stringify(getOffsets(port))},
+    scale: 5,
+    z0: ${port.z0},
+    waves: ${JSON.stringify(port.waves)},
+    places: ${JSON.stringify(`|${names.sort().join('|')}|`)},
+  },`;
+});
+
+writeFileSync(
+  new URL('../utils/ports.js', import.meta.url),
+  `// Generated by scripts/build-places.mjs, do not edit
+// Tides: derived from predictions of the Instituto Hidrográfico de la Marina
+// (IHM). Non-commercial use only, see DATA-LICENSE.md
+// Place names: Wikidata (CC0)
+export const PORTS = [\n${rows.join('\n')}\n];\n`,
+);
+console.log(`${ports.length} ports, ${places.size} place names`);

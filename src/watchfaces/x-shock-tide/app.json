@@ -1,0 +1,318 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1084613,
+    "appName": "X-Shock Tide",
+    "appType": "watchface",
+    "version": {
+      "code": 19,
+      "name": "1.6.0"
+    },
+    "icon": "icon.png",
+    "vender": "Custom",
+    "description": "Watch face with tides, based on X-Shock by novvember. Not for navigation."
+  },
+  "permissions": [
+    "data:user.hd.step",
+    "data:user.hd.heart_rate",
+    "data:user.hd.pai",
+    "device:os.local_storage"
+  ],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "3.0.0",
+      "target": "3.6.0",
+      "minVersion": "3.0.0"
+    }
+  },
+  "targets": {
+    "round-480": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1,
+          "photoscreen": 0
+        }
+      },
+      "platforms": [
+        {
+          "name": "balance-3",
+          "deviceSource": 11141376
+        },
+        {
+          "name": "balance-3-2",
+          "deviceSource": 11141377
+        },
+        {
+          "name": "balance-3-3",
+          "deviceSource": 11141379
+        },
+        {
+          "name": "balance-ultra",
+          "deviceSource": 11075840
+        },
+        {
+          "name": "balance-ultra-2",
+          "deviceSource": 11075841
+        },
+        {
+          "name": "t-rex-ultra-2",
+          "deviceSource": 10879232
+        },
+        {
+          "name": "t-rex-ultra-2-2",
+          "deviceSource": 10879233
+        },
+        {
+          "name": "t-rex-ultra-2-3",
+          "deviceSource": 10879235
+        },
+        {
+          "name": "active-max",
+          "deviceSource": 10813697
+        },
+        {
+          "name": "active-max-2",
+          "deviceSource": 10813699
+        },
+        {
+          "name": "t-rex-3-pro-48mm",
+          "deviceSource": 10551552
+        },
+        {
+          "name": "t-rex-3-pro-48mm-2",
+          "deviceSource": 10551553
+        },
+        {
+          "name": "t-rex-3-pro-48mm-3",
+          "deviceSource": 10551555
+        },
+        {
+          "name": "balance-2",
+          "deviceSource": 9568512
+        },
+        {
+          "name": "balance-2-2",
+          "deviceSource": 9568513
+        },
+        {
+          "name": "balance-2-3",
+          "deviceSource": 9568515
+        },
+        {
+          "name": "t-rex-3",
+          "deviceSource": 8716544
+        },
+        {
+          "name": "t-rex-3-2",
+          "deviceSource": 8716545
+        },
+        {
+          "name": "t-rex-3-3",
+          "deviceSource": 8716547
+        },
+        {
+          "name": "balance",
+          "deviceSource": 8519936
+        },
+        {
+          "name": "balance-2",
+          "deviceSource": 8519937
+        },
+        {
+          "name": "balance-3",
+          "deviceSource": 8519939
+        },
+        {
+          "name": "cheetah-pro",
+          "deviceSource": 8126720
+        },
+        {
+          "name": "cheetah-pro-2",
+          "deviceSource": 8126721
+        }
+      ],
+      "designWidth": 480
+    },
+    "round-466": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1,
+          "photoscreen": 0
+        }
+      },
+      "platforms": [
+        {
+          "name": "cheetah-2-pro",
+          "deviceSource": 11010304
+        },
+        {
+          "name": "cheetah-2-pro-2",
+          "deviceSource": 11010305
+        },
+        {
+          "name": "cheetah-2-pro-3",
+          "deviceSource": 11010307
+        },
+        {
+          "name": "active-3-premium",
+          "deviceSource": 10944768
+        },
+        {
+          "name": "active-3-premium-2",
+          "deviceSource": 10944769
+        },
+        {
+          "name": "active-3-premium-3",
+          "deviceSource": 10944771
+        },
+        {
+          "name": "active-3-premium-4",
+          "deviceSource": 10948867
+        },
+        {
+          "name": "t-rex-3-pro-44mm",
+          "deviceSource": 10682624
+        },
+        {
+          "name": "t-rex-3-pro-44mm-2",
+          "deviceSource": 10682625
+        },
+        {
+          "name": "t-rex-3-pro-44mm-3",
+          "deviceSource": 10682627
+        },
+        {
+          "name": "active-2-round",
+          "deviceSource": 8913152
+        },
+        {
+          "name": "active-2-round-2",
+          "deviceSource": 8913153
+        },
+        {
+          "name": "active-2-round-3",
+          "deviceSource": 8913155
+        },
+        {
+          "name": "active-2-round-4",
+          "deviceSource": 8913159
+        },
+        {
+          "name": "active-2-round-5",
+          "deviceSource": 10092800
+        },
+        {
+          "name": "active-2-round-6",
+          "deviceSource": 10092801
+        },
+        {
+          "name": "active-2-round-7",
+          "deviceSource": 10092803
+        },
+        {
+          "name": "active-2-round-8",
+          "deviceSource": 10092807
+        },
+        {
+          "name": "gtr-4",
+          "deviceSource": 7930112
+        },
+        {
+          "name": "gtr-4-2",
+          "deviceSource": 7930113
+        },
+        {
+          "name": "gtr-4-3",
+          "deviceSource": 7864577
+        }
+      ],
+      "designWidth": 480
+    },
+    "round-454": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1,
+          "photoscreen": 0
+        }
+      },
+      "platforms": [
+        {
+          "name": "t-rex-ultra",
+          "deviceSource": 6553856
+        },
+        {
+          "name": "t-rex-ultra-2",
+          "deviceSource": 6553857
+        },
+        {
+          "name": "cheetah-round",
+          "deviceSource": 8192256
+        },
+        {
+          "name": "cheetah-round-2",
+          "deviceSource": 8192257
+        }
+      ],
+      "designWidth": 480
+    },
+    "round-416": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1,
+          "photoscreen": 0
+        }
+      },
+      "platforms": [
+        {
+          "name": "falcon",
+          "deviceSource": 414
+        },
+        {
+          "name": "falcon-2",
+          "deviceSource": 415
+        }
+      ],
+      "designWidth": 480
+    },
+    "round-360": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 0,
+          "lockscreen": 1,
+          "photoscreen": 0
+        }
+      },
+      "platforms": [
+        {
+          "name": "active-edge",
+          "deviceSource": 8388864
+        },
+        {
+          "name": "active-edge-2",
+          "deviceSource": 8388865
+        }
+      ],
+      "designWidth": 480
+    }
+  },
+  "defaultLanguage": "en-US",
+  "i18n": {
+    "en-US": {
+      "appName": "X-Shock Tide"
+    }
+  }
+}
