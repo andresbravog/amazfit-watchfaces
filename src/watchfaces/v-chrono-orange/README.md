@@ -7,7 +7,7 @@ Orange racing chronograph style watch face with tides, 24-hour dial and steps, f
 ## How to read it
 
 - Left dial: the hand points up at high tide and down at low tide, always clockwise.
-- Right dial: the time in 24 hours.
+- Right dial: the time in 24 hours, with midnight at the top. The orange part goes from sunrise to sunset, taken from the weather of the watch; without it, the dial stays as at night.
 - Bottom dial: steps of today as a percentage of the goal. The hand stays at 100 once it is reached.
 - Above: port nearest to the city of the weather forecast and next tide. Between 4 and 5: day of the month.
 
@@ -15,7 +15,7 @@ Texts are in Spanish when the watch is, and in English otherwise.
 
 ## Build
 
-It uses the tide code and data of X-Shock Tide, the hands of TideMaster and a helper of S-chrono Black, which have to be next to this folder (`../x-shock-tide` or the parent folder, `../tidemaster` and `../s-chrono-black`).
+It uses the tide code and data of X-Shock Tide, the hands of TideMaster and some helpers of S-chrono Black and C-Chrono BM, which have to be next to this folder (`../x-shock-tide` or the parent folder, `../tidemaster`, `../s-chrono-black` and `../c-chrono-bm`).
 
 - `sh scripts/zeus.sh preview` or `build`.
 - `python3 design/draw.py` draws the picture of the design and `python3 design/export.py` the images of the watch.

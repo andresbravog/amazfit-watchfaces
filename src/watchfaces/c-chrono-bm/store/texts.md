@@ -13,7 +13,7 @@ A colourful chronograph look with a grainy green dial, and the tides of your are
 - Tide dial: the hand points up at high tide and down at low tide
 - Time of the next high or low tide, and the port it belongs to
 - Ports around the world, chosen by the weather city of your watch
-- 24-hour dial
+- 24-hour dial with a yellow border from sunrise to sunset
 - Steps of today
 - Tachymeter ring
 - Hours, minutes, seconds and date
@@ -36,7 +36,7 @@ Esfera de estilo cronógrafo llena de color, con el fondo verde granulado y las 
 - Esfera de mareas: la aguja apunta arriba en la pleamar y abajo en la bajamar
 - Hora de la próxima pleamar o bajamar y su puerto
 - Puertos de todo el mundo, según la ciudad del tiempo de tu reloj
-- Esfera de 24 horas
+- Esfera de 24 horas con un borde amarillo desde el amanecer hasta el atardecer
 - Pasos de hoy
 - Aro con taquímetro
 - Horas, minutos, segundos y fecha

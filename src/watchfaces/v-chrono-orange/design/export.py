@@ -32,6 +32,10 @@ def export(width):
     to = X.Export(ROOT, width)
     for language, high, low in LANGUAGES:
         to.screen(f'dial-{language}', V.dial(), V.tide_dial(high, low), V.sun_dial(), V.steps_dial(), V.date_window())
+    # One image for each half hour of daylight
+    for halves in range(1, 48):
+        to.hand(f'day-{halves}', V.daylight(halves / 2), *V.RIGHT, halo=False)
+    to.hand('day-marks', V.sun_marks(), *V.RIGHT, halo=False)
     to.hand('tide', V.small_hand(V.LEFT, 0), *V.LEFT)
     to.hand('sun', V.small_hand(V.RIGHT, 0), *V.RIGHT)
     to.hand('steps', V.small_hand(V.BOTTOM, 0, V.ORANGE, (168, 36, 6)), *V.BOTTOM)

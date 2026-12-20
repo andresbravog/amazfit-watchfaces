@@ -107,8 +107,26 @@ def tide_dial(high='HIGH', low='LOW'):
 
 
 def sun_dial():
+    """All night: the watch adds the light of the day and then the marks"""
+    im = sunken(RIGHT, 24, flat((22, 23, 26)))
+    im.alpha_composite(sun_marks())
+    return im
+
+
+def daylight(hours):
+    """The orange part, with noon at the top: the watch turns it"""
     cx, cy = RIGHT
-    im = sunken(RIGHT, 24, flat((22, 23, 26))); d = ImageDraw.Draw(im)
+    r = np.hypot(xx - cx, yy - cy)
+    groove = (1 + .05 * np.sin(r * 2 * np.pi / 2.4))[..., None]
+    where = (r < INNER) & (np.abs(np.degrees(np.arctan2(xx - cx, cy - yy))) <= hours * 7.5)
+    im = Image.fromarray((flat(ORANGE) * groove).clip(0, 255).astype('uint8'), 'RGB').convert('RGBA')
+    im.putalpha(Image.fromarray((where * 255).astype('uint8'), 'L'))
+    return im
+
+
+def sun_marks():
+    im = layer(); cx, cy = RIGHT; d = ImageDraw.Draw(im)
+    inner_shadow(im, INNER, cx, cy, 2, .4)
     circle(d, 54.5, cx, cy, outline=YELLOW, width=1.7)
     for hour in range(24):
         tick(d, INNER - 1, 54, hour * 15, 1.5, YELLOW, cx, cy)
@@ -214,9 +232,9 @@ def aod_hand(shape, deg=0):
     return turn(im, deg)
 
 
-def face():
+def face(sunrise=8.6, sunset=17.6):
     im = Image.new('RGBA', (N, N), (0, 0, 0, 255))
-    for part in (dial('BILBAO', 'LOW TIDE 14:19'), tide_dial(), sun_dial(), steps_dial(7126), date_window('16')):
+    for part in (dial('BILBAO', 'LOW TIDE 14:19'), tide_dial(), sun_dial(), turn(daylight(sunset - sunrise), (sunrise + sunset) / 2 * 15, *RIGHT), sun_marks(), steps_dial(7126), date_window('16')):
         im.alpha_composite(part)
     hour, minute, second = 10, 9, 36
     middle = layer(); hub(middle)

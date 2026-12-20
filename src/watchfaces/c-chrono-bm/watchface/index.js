@@ -3,6 +3,7 @@ import { Step, Time, Weather } from '@zos/sensor';
 import { getLanguage, getTimeFormat, TIME_FORMAT_12 } from '@zos/settings';
 import { createWidget, prop, show_level, widget } from '@zos/ui';
 import { CENTER, createHand, createTimeHand, SCREEN } from '../utils/createHands';
+import { createDaylight } from '../utils/createDaylight';
 import { createImageText } from '../utils/createImageText';
 import { getCityName, getForecast, getPort } from '../utils/getPort';
 import { getTideAngle, getTidesAround } from '../utils/getTideProgress';
@@ -56,14 +57,18 @@ WatchFace({
     });
   },
 
-  /** Turns once a day, with midnight at the top */
+  /** Turns once a day, with midnight at the top; the yellow border goes from sunrise to sunset */
   buildSun() {
+    const showDaylight = createDaylight(SUN);
+    createPart('day-frame', SUN);
     const turnHand = createHand('sun', ...SUN);
     const timeSensor = new Time();
+    const weatherSensor = new Weather();
 
     const update = () => {
       if (getScene() !== SCENE_WATCHFACE) return;
       turnHand((timeSensor.getHours() * 60 + timeSensor.getMinutes()) / 4);
+      showDaylight(getForecast(weatherSensor));
     };
 
     timeSensor.onPerMinute(update);

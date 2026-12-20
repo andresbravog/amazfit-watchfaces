@@ -13,7 +13,7 @@ A bright orange racing chronograph look with the tides of your area.
 - Tide dial: the hand points up at high tide and down at low tide
 - Time of the next high or low tide, and the port it belongs to
 - Ports around the world, chosen by the weather city of your watch
-- 24-hour dial
+- 24-hour dial: orange from sunrise to sunset, black at night
 - Steps dial: progress towards your daily goal
 - Hours, minutes, seconds and date
 - Always-on display
@@ -35,7 +35,7 @@ Esfera naranja de estilo cronógrafo de carreras con las mareas de tu zona.
 - Esfera de mareas: la aguja apunta arriba en la pleamar y abajo en la bajamar
 - Hora de la próxima pleamar o bajamar y su puerto
 - Puertos de todo el mundo, según la ciudad del tiempo de tu reloj
-- Esfera de 24 horas
+- Esfera de 24 horas: naranja desde el amanecer hasta el atardecer y negra de noche
 - Esfera de pasos: cuánto llevas de tu objetivo diario
 - Horas, minutos, segundos y fecha
 - Pantalla siempre encendida

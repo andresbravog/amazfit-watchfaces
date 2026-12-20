@@ -7,7 +7,7 @@ Chronograph style watch face with a grainy green dial, colour blocks, tides, 24-
 ## How to read it
 
 - Left dial: the hand points up at high tide and down at low tide, always clockwise.
-- Right dial: the time in 24 hours.
+- Right dial: the time in 24 hours, with midnight at the top. The yellow border goes from sunrise to sunset, taken from the weather of the watch; without it, the dial stays as at night.
 - Above: port nearest to the city of the weather forecast and next tide. Below: steps of today. At 6: day of the month.
 - Outer ring: tachymeter. Start when the second hand is at 12; after one kilometre or mile it points at the speed per hour.
 
@@ -15,7 +15,7 @@ Texts are in Spanish when the watch is, and in English otherwise.
 
 ## Build
 
-It uses the tide code and data of X-Shock Tide, the hands of TideMaster and a helper of S-chrono Black, which have to be next to this folder (`../x-shock-tide` or the parent folder, `../tidemaster` and `../s-chrono-black`).
+It uses the tide code and data of X-Shock Tide, the hands of TideMaster and some helpers of S-chrono Black, which have to be next to this folder (`../x-shock-tide` or the parent folder, `../tidemaster` and `../s-chrono-black`).
 
 - `sh scripts/zeus.sh preview` or `build`.
 - `python3 design/draw.py` draws the picture of the design and `python3 design/export.py` the images of the watch.

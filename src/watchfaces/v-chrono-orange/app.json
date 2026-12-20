@@ -5,12 +5,12 @@
     "appName": "V-Chrono Orange",
     "appType": "watchface",
     "version": {
-      "code": 2,
-      "name": "1.0.0"
+      "code": 3,
+      "name": "1.1.0"
     },
     "icon": "icon.png",
     "vender": "Custom",
-    "description": "Orange racing chronograph style face with tides, 24-hour dial and steps. Not for navigation."
+    "description": "Orange racing chronograph style face with tides, day and night dial and steps. Not for navigation."
   },
   "permissions": [
     "data:user.hd.step",

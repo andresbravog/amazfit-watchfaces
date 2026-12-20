@@ -12,5 +12,5 @@ done
 for name in createHands getPort getTideProgress; do
   cp "../tidemaster/utils/$name.js" "$1/utils/"
 done
-cp ../s-chrono-black/utils/shortenName.js utils/*.js "$1/utils/"
+cp ../s-chrono-black/utils/shortenName.js ../s-chrono-black/utils/getDaylight.js ../c-chrono-bm/utils/createDaylight.js utils/*.js "$1/utils/"
 for target in "$1"/assets/*/; do cp -R "$shared/design/raw" "$target"; done

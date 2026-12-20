@@ -140,6 +140,29 @@ def sun_dial():
     return im
 
 
+BAND = SUB + 5.5  # outer edge of the yellow border, around the cushion
+FRAME = 80  # radius that the turning light stays inside
+
+
+def daylight(hours):
+    """Light for the border, with noon at the top: the watch turns it"""
+    cx, cy = RIGHT
+    r = np.hypot(xx - cx, yy - cy)
+    angle = np.abs(np.degrees(np.arctan2(xx - cx, cy - yy)))
+    im = Image.new('RGBA', (N, N), YELLOW + (255,))
+    im.putalpha(Image.fromarray((((r > 56) & (r < FRAME - 2) & (angle <= hours * 7.5)) * 255).astype('uint8'), 'L'))
+    return im
+
+
+def day_frame(background):
+    """What surrounds the border, to cover the rest of the light"""
+    im = background.copy(); cx, cy = RIGHT
+    band = cushion(cx, cy, BAND) & ~cushion(cx, cy, SUB)
+    inside = np.hypot(xx - cx, yy - cy) < FRAME
+    im.putalpha(Image.fromarray(((inside & ~band) * 255).astype('uint8'), 'L'))
+    return im
+
+
 def date_window(day=None):
     im = layer(); x, y = DATE
     def box(w, h, paint):
@@ -219,10 +242,12 @@ def aod_hand(shape, deg=0):
     return turn(im, deg)
 
 
-def face():
+def face(sunrise=8.6, sunset=17.6):
     im = Image.new('RGBA', (N, N), (0, 0, 0, 255))
     for part in (dial('BILBAO', 'LOW TIDE 14:19', '7126 STEPS'), tide_dial(), sun_dial(), date_window('16')):
         im.alpha_composite(part)
+    frame = day_frame(im)
+    im.alpha_composite(turn(daylight(sunset - sunrise), (sunrise + sunset) / 2 * 15, *RIGHT)); im.alpha_composite(frame)
     hour, minute, second = 10, 9, 36
     for part, drop in ((small_hand(LEFT, 58), 2), (small_hand(RIGHT, (hour + minute / 60) * 15), 2),
                        (metal_hand(HOUR, (hour + minute / 60) * 30), 4), (metal_hand(MINUTE, (minute + second / 60) * 6), 5), (second_hand(second * 6), 6)):
